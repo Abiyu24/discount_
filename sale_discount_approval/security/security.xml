@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--record id="group_discount_approval_manager" model="res.groups">
+        <field name="name">Discount Approval Manager</field>
+        <field name="category_id" ref="base.module_category_sales_sales"/>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+    </record-->
+    <!-- Security groups XML -->
+    <record id="sales_discount_approval_category" model="ir.module.category">
+        <field name="name">Sale Discount</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="group_sales_discount_approval_manager" model="res.groups">
+        <field name="name">Approve</field>
+        <field name="category_id" ref="sales_discount_approval_category"/>
+    </record>
+
+
+    <!-- Create Custom User Groups and Assign to Custom Category -->
+    <record id="group_sales_discount_approval_user" model="res.groups">
+        <field name="name">Initiator</field>
+        <field name="category_id" ref="sales_discount_approval_category"/>
+    </record>
+</odoo>

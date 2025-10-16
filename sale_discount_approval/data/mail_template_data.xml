@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_discount_approval" model="mail.template">
+        <field name="name">Sale Discount Approval Request</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="email_from">${object.user_id.email or ''}</field>
+        <field name="subject">Discount Approval Request for Order ${object.name}</field>
+        <field name="body_html">
+            <![CDATA[
+            <p>Dear Manager,</p>
+            <p>A sale order ${object.name} requires discount approval.</p>
+            <p><a href="/web#id=${object.id}&model=sale.order&view_type=form">View Order</a></p>
+            <p>Approve or reject via the link above.</p>
+            ]]>
+        </field>
+    </record>
+</odoo>
